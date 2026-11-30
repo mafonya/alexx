@@ -32,9 +32,6 @@ final class KeyboardViewController: UIInputViewController {
             },
             deleteBackward: { [weak self] in
                 self?.textDocumentProxy.deleteBackward()
-            },
-            nextKeyboard: { [weak self] in
-                self?.advanceToNextInputMode()
             }
         )
 
@@ -80,7 +77,6 @@ private struct KeyboardRootView: View {
     var hasFullAccess: Bool
     let insertText: (String) -> Void
     let deleteBackward: () -> Void
-    let nextKeyboard: () -> Void
 
     @State private var query = ""
     @State private var selectedCollection: String?
@@ -138,7 +134,9 @@ private struct KeyboardRootView: View {
                     .labelStyle(.iconOnly)
                     .buttonStyle(KeyboardUtilityButtonStyle())
 
-                Button("Next Keyboard", systemImage: "globe", action: nextKeyboard)
+                Button("New line", systemImage: "return") {
+                    insertText("\n")
+                }
                     .labelStyle(.iconOnly)
                     .buttonStyle(KeyboardUtilityButtonStyle())
             }
